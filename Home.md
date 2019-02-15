@@ -1,7 +1,7 @@
 ## Relevant pages
 
-* [Versioning Scheme](version_scheme)
-* [Branches](branches)
+* [Branches](Branches)
+* [Versioning Scheme](Versioning-Scheme)
 
 ## See also
 
