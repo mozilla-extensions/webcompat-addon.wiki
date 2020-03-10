@@ -1,6 +1,5 @@
 ## Relevant pages
 
-* [Branches](Branches)
 * [Versioning Scheme](Versioning-Scheme)
 * [Backporting a patch from `mozilla-central` into this repo](Backporting-a-mozilla-central-patch)
 
