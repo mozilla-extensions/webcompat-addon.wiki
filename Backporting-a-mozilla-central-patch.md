@@ -10,7 +10,7 @@ There are a couple of ways you can figure out if stuff changed.
 ## Generate a patch from a commit in mozilla-central
 
 1. Find out the git hash for the commit you want to backport.
-   - If you know the Mercirual hash, you can use `git cinnabar hg2git [the mercurial commit hash]`, which will show you the Git commit hash in your local repository.
+   - If you know the Mercurial hash, you can use `git cinnabar hg2git [the mercurial commit hash]`, which will show you the Git commit hash in your local repository.
    - If you don't know the Mercurial hash, just check `git log`.
 2. Change into the directory of the extension, `cd browser/extensions/webcompat`.
 3. Run `git format-patch -1 [git commit hash] --relative .`. This will create a `.patch` file in the current directory.
