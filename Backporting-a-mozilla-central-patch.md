@@ -17,8 +17,8 @@ There are a couple of ways you can figure out if stuff changed.
 
 ## Apply a generated patch
 
-1. Make sure your local clone is on the `master` branch and updated.
+1. Make sure your local clone is on the `main` branch and updated.
 2. Run `git am -3 --directory src/ [path to the .patch file generated]`
-3. Make sure to push the changes. Pushing commits directly to master is usually fine, because the changes are in central anyway. If you're unsure, push the changes into a separate branch or a fork and open a PR for review.
+3. Make sure to push the changes. Pushing commits directly to main is usually fine, because the changes are in central anyway. If you're unsure, push the changes into a separate branch or a fork and open a PR for review.
 
 This should apply the changes, and carry over commit information like timestamps and author information. Conflicts can occur if the patch is old and the GitHub version changed too much. Resolving conflicts is the same as resolving merge conflicts. 
