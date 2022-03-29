@@ -21,4 +21,23 @@ There are a couple of ways you can figure out if stuff changed.
 2. Run `git am -3 --directory src/ [path to the .patch file generated]`
 3. Make sure to push the changes. Pushing commits directly to main is usually fine, because the changes are in central anyway. If you're unsure, push the changes into a separate branch or a fork and open a PR for review.
 
-This should apply the changes, and carry over commit information like timestamps and author information. Conflicts can occur if the patch is old and the GitHub version changed too much. Resolving conflicts is the same as resolving merge conflicts. 
+This should apply the changes, and carry over commit information like timestamps and author information. Conflicts can occur if the patch is old and the GitHub version changed too much. Resolving conflicts is the same as resolving merge conflicts.
+
+### Resolving conflict: `error: sha1 information is lacking or useless`
+
+If the patch doesn't apply, with an error message that is similar to
+
+```
+error: sha1 information is lacking or useless (src/manifest.json).
+error: could not build fake ancesto
+```
+
+you have to apply that patch "manually". To do so,
+
+1. Run `git am --show-current-patch=diff | patch -p1 -d src`. `patch` will try its best to apply the changes.
+2. If you see errors like `Hunk #1 FAILED`, something could not be applied. You'll find the change that can't be applied in a `.rej` file. Open a text editor and resolve those cases manually.
+3. Make sure that all `.rej` and `.orig` files are either taken care off and/or deleted. Check `git status` to make sure only valid changes are tracked.
+4. If the patch you're applying contains a version number change in `manifest.json`, make sure to run `npm run autoformat` so that the changed version number is also applied in `package{,-lock}.json`. Otherwise, your push will fail Ci!
+5. Add all changes with `git add -A`, then run `git am --continue`.
+
+Your patch should be backported, and you can `git push`.
